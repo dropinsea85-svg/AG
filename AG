@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bhumi ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --light-pink: #ffb3c6;
+            --bg-pink: #ffe5ec;
+            --text-dark: #590d22;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-pink), #ffc2d1);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--light-pink);
+            transform: rotate(-45deg);
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+
+        .floating-heart::before,
+        .floating-heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--light-pink);
+            border-radius: 50%;
+        }
+
+        .floating-heart::before { top: -10px; left: 0; }
+        .floating-heart::after { top: 0; left: 10px; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(-45deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(-45deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Confetti Canvas */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Main Content Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 10px 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .music-player:hover {
+            transform: scale(1.05);
+        }
+
+        .music-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-pink);
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            margin-top: 5vh;
+            margin-bottom: 3rem;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: var(--primary-pink);
+            text-shadow: 2px 2px 4px rgba(255, 77, 109, 0.2);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Countdown Timer */
+        .countdown-wrapper {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 32px rgba(255, 179, 198, 0.3);
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .countdown-wrapper h3 {
+            color: var(--primary-pink);
+            margin-bottom: 15px;
+            font-weight: normal;
+            font-style: italic;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--white);
+            padding: 15px;
+            border-radius: 12px;
+            min-width: 80px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .time-box span {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-pink);
+        }
+
+        .time-box p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* Typing Message */
+        .typing-container {
+            min-height: 80px;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            max-width: 700px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: var(--primary-pink);
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Photo Gallery */
+        .gallery-section {
+            width: 100%;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-section h2 {
+            text-align: center;
+            color: var(--primary-pink);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-style: italic;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1 / 1;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(45deg, var(--light-pink), #ffc2d1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0; /* Hidden initially, replace with real img src */
+        }
+        
+        .placeholder-text {
+            position: absolute;
+            color: var(--white);
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        /* Hidden Letter Section */
+        .letter-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            background: var(--primary-pink);
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: #e03155;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        .hidden-letter {
+            margin-top: 2rem;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            max-width: 700px;
+            width: 100%;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .hidden-letter.open {
+            max-height: 2000px;
+            opacity: 1;
+            padding: 3rem;
+        }
+
+        .hidden-letter::before {
+            content: "❤️";
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+
+        .hidden-letter p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--primary-pink);
+            margin-top: 2rem;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .countdown { flex-wrap: wrap; }
+            .time-box { min-width: 70px; padding: 10px; }
+            .time-box span { font-size: 1.5rem; }
+            .typing-container { font-size: 1.1rem; }
+            .hidden-letter { padding: 2rem 1.5rem; }
+            .gallery-section h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="romantic-bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="confetti"></canvas>
+
+    <div id="hearts-container"></div>
+
+    <div class="music-player" id="musicBtn" onclick="toggleMusic()">
+        <div class="music-icon" id="musicIcon">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span id="musicText">Play Music</span>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Happy Birthday Bhumi ❤️</h1>
+        </header>
+
+        <div class="countdown-wrapper">
+            <h3>Counting down to your special day...</h3>
+            <div class="countdown">
+                <div class="time-box"><span id="days">00</span><p>Days</p></div>
+                <div class="time-box"><span id="hours">00</span><p>Hours</p></div>
+                <div class="time-box"><span id="minutes">00</span><p>Minutes</p></div>
+                <div class="time-box"><span id="seconds">00</span><p>Seconds</p></div>
+            </div>
+        </div>
+
+        <div class="typing-container">
+            <span id="typing-text"></span><span class="cursor"></span>
+        </div>
+
+        <section class="gallery-section">
+            <h2>Our Beautiful Memories</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><div class="placeholder-text">Memory 1</div></div>
+                <div class="gallery-item"><div class="placeholder-text">Memory 2</div></div>
+                <div class="gallery-item"><div class="placeholder-text">Memory 3</div></div>
+                <div class="gallery-item"><div class="placeholder-text">Memory 4</div></div>
+                <div class="gallery-item"><div class="placeholder-text">Memory 5</div></div>
+                <div class="gallery-item"><div class="placeholder-text">Memory 6</div></div>
+            </div>
+        </section>
+
+        <section class="letter-section">
+            <button class="btn" onclick="toggleLetter()">
+                Open My Heart 💌
+            </button>
+            <div class="hidden-letter" id="letterBox">
+                <p>My Dearest Bhumi,</p>
+                <p>As I sit down to write this, I find myself smiling just thinking about you. Today is your special day, and I wanted to create something unique to show you just how much you mean to me.</p>
+                <p>Every single moment we spend together becomes a beautiful memory etched in my heart. Your smile is the brightest part of my day, and your laugh is my absolute favorite sound in the world. You are not just my girlfriend; you are my best friend, my confidante, and my greatest blessing.</p>
+                <p>On your birthday, I wish you endless joy, boundless success, and all the love the universe can offer. I promise to be by your side, holding your hand, through every high and low. May this year bring you closer to all your dreams.</p>
+                <p>Happy Birthday, my love. Let's make today and every day after unforgettable.</p>
+                <div class="signature">Forever Yours,<br>Atharvaa</div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- Confetti Effect ---
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const colors = ['#ff4d6d', '#ffb3c6', '#ffffff', '#ffc2d1', '#c9184a'];
+        let confettiActive = true;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.w = Math.random() * 10 + 5;
+                this.h = Math.random() * 10 + 5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.speed = Math.random() * 3 + 2;
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() * 0.2 - 0.1;
+            }
+            update() {
+                this.y += this.speed;
+                this.angle += this.spin;
+                if (this.y > canvas.height) {
+                    if (confettiActive) {
+                        this.y = -10;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 150; i++) particles.push(new Particle());
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        // Stop heavy confetti after 8 seconds for better UX, leave a few or stop completely
+        setTimeout(() => { confettiActive = false; }, 8000);
+
+        // Resize Canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // --- Floating Hearts ---
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            // Randomize position, size, and duration
+            const size = Math.random() * 15 + 10;
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            
+            // Fix pseudo element size via inline variable approach (simplified to scale)
+            heart.style.transform = `rotate(-45deg) scale(${size/20})`;
+
+            container.appendChild(heart);
+
+            // Remove after animation
+            setTimeout(() => { heart.remove(); }, 10000);
+        }
+        setInterval(createHeart, 800);
+
+        // --- Countdown Timer to 24 Feb 2026 ---
+        const targetDate = new Date("February 24, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                document.querySelector('.countdown-wrapper h3').innerText = "Happy Birthday Bhumi! 🎉";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // --- Typing Animation ---
+        const message = "To the most beautiful girl in the world... Every second spent with you is a treasure. Thank you for making my life so incredibly magical. ❤️";
+        let i = 0;
+        const typingSpeed = 60; // ms per character
+
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("typing-text").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, typingSpeed);
+            }
+        }
+        // Start typing after a short delay
+        setTimeout(typeWriter, 1500);
+
+        // --- Music Player Toggle ---
+        let isPlaying = false;
+        const bgMusic = document.getElementById("bgMusic");
+        const musicIcon = document.getElementById("musicIcon");
+        const musicText = document.getElementById("musicText");
+
+        // SVG Icons
+        const playSVG = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+        const pauseSVG = `<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.innerHTML = playSVG;
+                musicText.innerText = "Play Music";
+            } else {
+                bgMusic.play().catch(e => console.log("Audio play blocked by browser."));
+                musicIcon.innerHTML = pauseSVG;
+                musicText.innerText = "Pause Music";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // --- Hidden Letter Toggle ---
+        function toggleLetter() {
+            const letter = document.getElementById("letterBox");
+            const btn = document.querySelector(".letter-section .btn");
+            
+            letter.classList.toggle("open");
+            
+            if (letter.classList.contains("open")) {
+                btn.innerHTML = "Close My Heart 💌";
+                // Scroll down slightly for better view
+                setTimeout(() => {
+                    letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+            } else {
+                btn.innerHTML = "Open My Heart 💌";
+            }
+        }
+    </script>
+</body>
+</html>
